@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/abigail-logo.png" alt="Abigail" width="200" />
+  <img src="logo/abigail-logo.png" alt="Abigail" width="200" />
 </p>
 
 <h1 align="center">Abigail API Documentation</h1>
@@ -20,11 +20,10 @@
 
 Use [the MCP connection guide](https://docs.abigail.app/mcp/connect) for Claude, ChatGPT, and Codex.
 The service registers 58 tools and requires your own Abigail OAuth authorization.
-The [Claude Code package](plugins/abigail/README.md) adds a scoped prosecution skill and the same remote MCP endpoint.
-It is a release candidate: directory review and live authentication testing are outstanding. A proprietary package license is included; service and user-content terms remain separate.
+The [plugin package](plugins/abigail/README.md) adds a prosecution skill and points to the same remote MCP server. This repository contains the package source and build instructions.
 
 <details>
-<summary>Archived REST API documentation — retired, not current setup or pricing</summary>
+<summary>Archived REST API documentation</summary>
 
 The material below is historical. Do not use its endpoints, API-key instructions, prices, or free-access claims for the MCP service.
 

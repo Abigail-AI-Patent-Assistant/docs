@@ -25,6 +25,7 @@ Everything on **My Docket** and the case header.
 | `add_case` | Yes | Adds an application to the docket, same as Add to My Docket |
 | `sync_case` | Yes | Pulls the latest USPTO file wrapper for a case |
 | `get_case_details` | Yes | Full case metadata panel |
+| `get_case_page` | Yes | Case metadata, claims and rejections, and the calculated deadline. Indicates when optional sections were omitted |
 | `get_case_deadline` | Yes | Response deadline for one tracked case |
 | `get_alerts` | Yes | The alerts and notifications list |
 
@@ -32,8 +33,8 @@ Everything on **My Docket** and the case header.
 
 | Tool | Sign in | Does |
 | --- | --- | --- |
-| `lookup_application` | Yes | Public USPTO metadata for any application: title, examiner, art unit, status, filing date. The data is public; the call is not, because every `/mcp` request needs a token |
-| `get_deadlines` | Yes | Deadline with extensions and fees, from the MPEP verified calculator, computed from your docket. A call without a valid token never reaches the tool: the server answers `HTTP 401` with the sign in challenge |
+| `lookup_application` | Yes | Public USPTO metadata such as title, examiner, art unit, status and filing date |
+| `get_deadlines` | Yes | Deadline with extensions and fees, calculated from your docket |
 
 ## Analysis and research
 
@@ -44,7 +45,7 @@ The case workspace: claims, rejections, prior art, prosecution history, analytic
 | `get_claim_analysis` | Yes | Parsed claims with amendment markup plus rejections. The primary analysis tool |
 | `analyze_application` | Yes | Runs the analysis pipeline from scratch. Only when the above returns nothing |
 | `get_examiner_intel` | Yes | Examiner allowance rates and prosecution patterns |
-| `search_prior_art` | Yes | Prior art search across the library |
+| `search_prior_art` | Yes | Searches for references using a query and application number |
 | `get_prosecution_history` | Yes | The file wrapper document list |
 | `download_document` | Yes | A time limited download URL for one prosecution document |
 | `get_portfolio_summary` | Yes | Portfolio analytics summary |
@@ -53,9 +54,8 @@ The case workspace: claims, rejections, prior art, prosecution history, analytic
 <Note>
   `get_claim_analysis` returns claim text with amendment markup preserved: strikethrough
   for deleted text, underline for inserted text, and status identifiers such as
-  `[Currently Amended]` or `[Withdrawn]`. Patent claims are legal text. The server
-  instructs connected assistants to reproduce them verbatim and never to summarise or
-  omit claims. If you are building your own client, honour the same rule.
+  `[Currently Amended]` or `[Withdrawn]`. When displaying the source claims in a client,
+  preserve the full wording and markup.
 </Note>
 
 ## Draft ROA wizard
@@ -71,8 +71,9 @@ web wizard drives. Call them in sequence.
 | `roa_wizard_select_strategies` | Yes | Step 3, save one strategy per rejection |
 | `roa_wizard_generate` | Yes | Generate the DOCX, returns a job id |
 | `roa_wizard_status` | Yes | Poll generation, returns the download link |
+| `get_response_readiness` | Yes | Lists reviewed and outstanding Office Action issues without assembling a response |
 
-A headless path exists for when no human is choosing strategies:
+These tools start a draft job, check its status, and retrieve the result for review.
 
 | Tool | Sign in | Does |
 | --- | --- | --- |
@@ -117,9 +118,8 @@ The agent queue, where Abigail prepares work and a human approves it.
 | `configure_delegation` | Yes | Configure delegation for assisted filing |
 
 <Warning>
-  Abigail never transmits to USPTO Patent Center on its own. `prepare_filing_package`
-  produces the package and the instructions. A human signs in to Patent Center and files.
-  `record_filing_receipt` closes the loop afterwards.
+  `prepare_filing_package` prepares the documents and instructions. The practitioner
+  signs in to Patent Center and files. Use `record_filing_receipt` to save the confirmation.
 </Warning>
 
 ## Response drafting
@@ -143,9 +143,10 @@ Drafting a new application, the same lane as the web drafting page.
 | `save_application_draft` | Yes | Saves the full draft document for a session |
 | `get_application_draft` | Yes | Reads the current draft and its version |
 | `edit_application_section` | Yes | One compare and set edit to a single section. A stale version comes back as `409` carrying the version the server expected, so a retry is exact |
-| `download_application_docx` | Yes | Time limited download URL for an export that was already purchased. Never starts a charge; export once from the web app first |
+| `download_application_docx` | Yes | Time limited link for an existing application export. Run the export in the web app first |
+| `case_chat` | Yes | Starts or continues Abigail's case or new application chat. Can change saved work and uses metered credits |
 
-Drawings are authored on the canvas in the web app and have no MCP tools.
+Use the drawing canvas in the web app to review and edit figures.
 
 ## Library upload
 

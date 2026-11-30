@@ -48,7 +48,10 @@ class PublicationPackageTests(unittest.TestCase):
             with self.assertRaises(jsonschema.ValidationError):
                 jsonschema.Draft202012Validator(schema).validate(openai)
             self.assertEqual(set(archives['portable']), set(archives['openai']))
-            self.assertEqual(len(archives['openai']), 7)
+            self.assertEqual(len(archives['openai']), 8)
+            icon_path = 'assets/abigail-logo-square-v1.png'
+            icon_source = HERE.parent / 'plugins' / 'abigail' / icon_path
+            self.assertEqual(archives['openai'][icon_path], icon_source.read_bytes())
             self.assertEqual(hashlib.sha256(archives['openai']['LICENSE.md']).hexdigest(),
                 '761bcbdbcd3f3b09b9736041c9a1bc887c1a6b40e871a98ae0683bb7d9a327f6')
             for name in archives['portable']:

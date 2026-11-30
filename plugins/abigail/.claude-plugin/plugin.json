@@ -1,12 +1,12 @@
 {
   "name": "abigail",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Use your Abigail account for docket review, Office Action responses, and new patent applications.",
   "author": {
     "name": "Abigail",
     "email": "support@abigail.app"
   },
-  "homepage": "https://docs.abigail.app/mcp/connect",
+  "homepage": "https://abigail.app/integrations/mcp",
   "repository": "https://github.com/Abigail-AI-Patent-Assistant/docs",
   "license": "SEE LICENSE IN LICENSE.md",
   "keywords": [

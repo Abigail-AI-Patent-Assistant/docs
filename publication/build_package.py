@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import struct
 import zipfile
 
 import jsonschema
@@ -12,6 +13,29 @@ import jsonschema
 def canonical_text_bytes(file):
     """All seven allowlisted files are UTF-8 text; normalize checkout newlines."""
     return file.read_text(encoding="utf-8").encode("utf-8")
+
+
+def listing_icon_bytes(root, manifest):
+    """Keep the single reviewed PNG asset binary; never crawl or follow links."""
+    interface = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
+    references = {interface[key].removeprefix("./") for key in ("logo", "composerIcon") if interface.get(key)}
+    if not references:
+        return {}
+    name = "assets/abigail-logo-square-v1.png"
+    if references != {name}:
+        raise ValueError("Listing icon must use the explicit public PNG allowlist")
+    file = root / name
+    if file.parent.is_symlink() or file.is_symlink() or not file.is_file():
+        raise ValueError("Missing or linked listing icon")
+    if file.stat().st_size >= 5 * 1024 * 1024:
+        raise ValueError("Listing icon must be under 5 MiB")
+    data = file.read_bytes()
+    if len(data) < 33 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError("Listing icon must have a PNG IHDR header")
+    width, height = struct.unpack(">II", data[16:24])
+    if not width or width != height:
+        raise ValueError("Listing icon must be square")
+    return {name: data}
 
 
 def validate_openai_mcp(document):
@@ -39,8 +63,11 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--schema-dir", required=True, type=Path)
     parser.add_argument("--target", choices=("portable", "openai"), default="portable")
+    parser.add_argument("--source", type=Path, help="Explicit separate public review source")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1] / "plugins" / "abigail"
+    root = args.source or Path(__file__).resolve().parents[1] / "plugins" / "abigail"
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("Source must be an existing non-linked directory")
     names = ["plugin.json", "mcp.json", ".claude-plugin/plugin.json", ".mcp.json",
              "skills/abigail-prosecution/SKILL.md", "LICENSE.md", "README.md"]
     for name in names:
@@ -63,6 +90,8 @@ def main():
     if endpoints != ["https://mcp.abigail.app/mcp"] * 2:
         raise ValueError("Unexpected public endpoint")
     payload = {name: canonical_text_bytes(root / name) for name in names}
+    payload.update(listing_icon_bytes(root, portable))
+    names = list(payload)
     if args.target == "openai":
         settings = json.loads((Path(__file__).parent / "openai-auth-settings.json").read_text())
         if settings["endpoint"] != endpoints[0]:
