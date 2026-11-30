@@ -19,8 +19,25 @@ claude --plugin-dir ./plugins/abigail
 Use `/mcp` to check the connection and sign in if prompted. Then open the Abigail
 prosecution skill and ask to see your docket.
 
-This source is version 0.1.3. Maintainers can build provider-specific ZIPs from
-the same public source with the [packaging guide](../../publication/STORE-READINESS.md).
+## What Claude sends and receives
+
+When you use a tool, Claude sends its inputs to the Abigail MCP endpoint. The
+result comes back to Claude and can include case records, draft text, or a
+document link. When a tool runs metered work or changes a draft, the skill asks
+you to confirm the action first.
+
+## Try it with sample matters
+
+Use a demo account with synthetic data. Open the sample docket, response matter,
+or drafting session before asking for the corresponding lookup.
+
+- "Show my Abigail docket and identify the sample matters."
+- "For the sample Office Action I selected, show which issues still need review."
+- "Open the saved draft in the sample application session I selected and list its sections."
+
+This source is version 0.1.3. See the
+[public repository](https://github.com/Abigail-AI-Patent-Assistant/docs)
+for packaging instructions.
 
 ## Terms and support
 
