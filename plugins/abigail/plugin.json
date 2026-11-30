@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "abigail",
+  "version": "0.1.3",
+  "description": "Use your Abigail account for docket review, Office Action responses, and new patent applications.",
+  "author": {
+    "name": "Abigail",
+    "email": "support@abigail.app"
+  },
+  "homepage": "https://abigail.app/integrations/mcp",
+  "repository": "https://github.com/Abigail-AI-Patent-Assistant/docs",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "patent",
+    "prosecution",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Abigail",
+        "shortDescription": "Review your patent docket and draft applications or responses.",
+        "longDescription": "Connect your Abigail account to review cases and deadlines, look up prior art, and draft Office Action responses or new patent applications. Check the cost before authorizing a paid action. You review the documents and file them in USPTO Patent Center.",
+        "developerName": "Abigail",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://abigail.app/integrations/mcp",
+        "privacyPolicyURL": "https://abigail.app/privacy",
+        "termsOfServiceURL": "https://abigail.app/legal/terms-of-service.html",
+        "composerIcon": "./assets/abigail-logo-square-v1.png",
+        "logo": "./assets/abigail-logo-square-v1.png",
+        "defaultPrompt": [
+          "Review my Abigail docket and identify cases needing attention.",
+          "Help me prepare an Office Action response for a case I select.",
+          "Guide me through a new patent application in Abigail."
+        ]
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ description: The full path from a new account to an exported document, through a
 ---
 
 Abigail runs a Model Context Protocol server. Point an MCP capable assistant at
-one URL and it gains 55 patent prosecution tools: docket, deadlines, office
+one URL and it gains 58 patent prosecution tools: docket, deadlines, office
 action analysis, the guided response wizard, USPTO forms, and agent workflows.
 
 ```
@@ -29,9 +29,9 @@ speak MCP directly and parse structured results rather than scraping prose.
 ```mermaid
 graph TD
     A[Sign up at abigail.app] --> B[Fund credits at Settings, Billing]
-    B --> C[Add the connector: Claude, ChatGPT, Cursor, or a custom client]
+    B --> C[Add the connector to your MCP client]
     C --> D[Sign in via OAuth when prompted]
-    D --> E[Query the 55 tools]
+    D --> E[Query the 58 tools]
     E --> F[Export documents: download_roa, download_document, generate_form_pdf]
 ```
 
@@ -81,32 +81,29 @@ registration, and the only code challenge method is `S256`.
 
 <CardGroup cols={2}>
   <Card title="Setup, per client" icon="plug" href="/mcp/connect">
-    Claude, ChatGPT, Cursor, and custom clients, with the discovery chain
-    spelled out step by step.
+    Connect Claude, Codex, ChatGPT, Cursor, or a custom client.
   </Card>
   <Card title="Match the web app" icon="arrows-left-right" href="/mcp/parity">
     Every Abigail screen reproduced as a tool sequence, plus the known gaps.
   </Card>
   <Card title="Tool reference" icon="wrench" href="/mcp/tools">
-    All 55 tools, what each one requires, and the web app feature behind it.
+    All 58 tools, what each one requires, and the web app feature behind it.
   </Card>
   <Card title="Billing and limits" icon="credit-card" href="/concepts/rate-limits">
     What is deducted, when, and the current rates.
   </Card>
 </CardGroup>
 
-In short: **Claude** takes a custom connector URL under Settings, Connectors.
-**ChatGPT** adds an MCP server the same way, and reads the tool annotations the
-server advertises so it can tell a lookup from a write. **Cursor and other
-clients** take a `mcpServers` entry pointing at the URL. **A custom client**
-speaks streamable HTTP directly.
+Use the [connection guide](/mcp/connect) to add the server and sign in.
+Start with a docket lookup before asking the assistant to save work or run paid
+analysis.
 
 ## Billing
 
-MCP usage draws on the same credit balance as the web app, priced identically.
-AI usage is deducted per token, and document exports carry a fixed fee. Call
-`check_credits` at any point to read the balance, and see
-[Billing and rate limits](/concepts/rate-limits) for the current rates.
+MCP uses your Abigail account's credit balance. AI analysis and drafting are
+metered. Export charges depend on the document. Call `check_credits` to see your
+balance, and check [Abigail pricing](https://abigail.app/pricing) before approving
+a paid action.
 
 Purchases happen on the web only, at
 [abigail.app/settings?tab=billing](https://abigail.app/settings?tab=billing).

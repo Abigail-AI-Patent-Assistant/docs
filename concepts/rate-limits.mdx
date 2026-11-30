@@ -3,16 +3,16 @@ title: Billing & Rate Limits
 description: Credit-based billing, usage tracking, and rate limits.
 ---
 
-The Abigail API uses a **credit-based billing system**. You purchase credits, and
-usage is deducted in real-time based on token consumption. LLM usage is never blocked --
-only document exports are credit-gated.
+Abigail uses the same credit balance for MCP and the web app. It meters AI work
+by token usage and charges separately for some exports. A metered action or
+charged export can be refused if there are insufficient credits.
 
 ## How billing works
 
 1. Purchase a credit package (or receive $25 welcome credits on signup)
 2. Every API call that uses AI consumes tokens (input + output)
 3. Token costs are deducted from your credit balance automatically
-4. Every response includes balance headers so you can track spending
+4. In MCP, use `check_credits` to track your balance
 
 ## Token pricing
 
@@ -44,25 +44,21 @@ New accounts receive **$25 in welcome credits** to get started.
 
 ## Document export pricing
 
-Document exports (DOCX downloads) are **credit-gated** -- the API returns HTTP 402
-if your balance is insufficient.
+Check [Abigail pricing](https://abigail.app/pricing) for current export charges.
+The Office Action response DOCX export currently costs $99. New application
+draft and patentability search report exports have no separate export charge.
+AI analysis and drafting are metered separately.
 
-| Document Type | Price |
-| --- | --- |
-| OA Response | $49.00 |
-| IDS | $9.00 |
-| Form | $5.00 |
-| Drawing | $5.00 |
+If an MCP action is refused for insufficient credits, review the reported
+balance and shortfall with the user before retrying. Purchases are made through
+the user's Abigail account.
 
-<Warning>
-  Document exports are the only operations that block on insufficient credits.
-  All LLM-based operations (analyze, examiner lookup) always complete regardless
-  of balance.
-</Warning>
+## Archived REST API details
 
-## What is free?
+The retired REST API used the endpoints and headers below. For the current
+integration, see [Connect via MCP](/mcp/connect).
 
-These operations are never billed:
+### Historically unbilled operations
 
 - `GET /v1/openclaw/lookup/{app_number}` -- application metadata
 - `GET /v1/openclaw/deadlines/{app_number}` -- response deadlines
@@ -99,13 +95,13 @@ X-Purchase-Message: Your credit balance is low. Purchase more credits to continu
 
 ## Handling 402 responses
 
-When a document export is blocked for insufficient credits:
+The retired REST API used this HTTP 402 error response for blocked exports.
 
 ```json
 {
   "error": true,
   "error_code": "insufficient_credits",
-  "message": "Insufficient credits for OA Response export ($49.00 required).",
+  "message": "Insufficient credits for this legacy document export.",
   "agent_suggestion": "The user needs to purchase more credits before exporting this document. Current balance is insufficient."
 }
 ```
