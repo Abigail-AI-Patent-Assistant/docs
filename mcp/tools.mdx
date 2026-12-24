@@ -26,6 +26,7 @@ Everything on **My Docket** and the case header.
 | `add_case` | Yes | Adds an application to the docket, same as Add to My Docket |
 | `sync_case` | Yes | Pulls the latest USPTO file wrapper for a case |
 | `get_case_details` | Yes | Full case metadata panel |
+| `get_case_page` | Yes | The composed case page in one call: USPTO metadata, claims and rejections with the examiner's section text, and the calculated deadline. Optional sections can be left out of a large record, and the record says which. A refresh may replace unconfirmed parsed claims and bill the case owner for background Office Action enrichment |
 | `get_case_deadline` | Yes | Response deadline for one tracked case |
 | `get_alerts` | Yes | The alerts and notifications list |
 
@@ -50,6 +51,7 @@ The case workspace: claims, rejections, prior art, prosecution history, analytic
 | `download_document` | Yes | A time limited download URL for one prosecution document |
 | `get_portfolio_summary` | Yes | Portfolio analytics summary |
 | `get_analytics_summary` | Yes | Case stats, upcoming deadlines, overdue items |
+| `case_chat` | Yes | Sends a message to the same chat the web app uses, on a case or in a new application drafting session. It can run analyses, draft amendments, answer case questions, and return workflow choices. A write operation: it consumes credits, metered per token |
 
 <Note>
   `get_claim_analysis` returns claim text with amendment markup preserved: strikethrough
@@ -132,6 +134,7 @@ The response editor on a case: claim amendments and the assembled response docum
 | `list_amendment_drafts` | Yes | The saved claim amendment drafts, read only |
 | `save_amendment_draft` | Yes | Creates or updates the amendment draft for one claim. Always recorded as an attorney edit, so the prior round baseline resolves the same way it does in the editor |
 | `delete_amendment_draft` | Yes | Deletes one draft. Annotated destructive |
+| `get_response_readiness` | Yes | Review completion for an application's Office Action issues: reviewed and missing counts, with the specific unreviewed items. Read only, and it does not assemble a response |
 | `assemble_response_document` | Yes | Assembles the response from the saved work product. Consumes credits, like the editor button. Answers `402` with the shortfall when the balance is short |
 
 ## New applications
