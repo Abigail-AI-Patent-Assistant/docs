@@ -197,7 +197,7 @@
         "tags": ["Paid Endpoints"],
         "summary": "Draft Response Document",
         "operationId": "draft_roa",
-        "description": "Submit an asynchronous job to draft a Response to Office Action (ROA) document in DOCX format.\n\nReturns a `job_id` immediately. Poll `/draft-roa/status/{job_id}` for progress and download URL.\n\n**Billing:** Token-based usage for AI generation, plus a $49 document export fee deducted from credits when downloading the DOCX.",
+        "description": "Submit an asynchronous job to draft a Response to Office Action (ROA) document in DOCX format.\n\nReturns a `job_id` immediately. Poll `/draft-roa/status/{job_id}` for progress and download URL.\n\n**Billing:** Token-based usage for AI generation. Downloading the DOCX carries no export charge.",
         "security": [{ "ApiKeyAuth": [] }],
         "parameters": [
           {

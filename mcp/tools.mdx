@@ -1,9 +1,9 @@
 ---
 title: Tool reference
-description: All 55 MCP tools, what each one requires, and the web app feature behind it.
+description: All 59 MCP tools, what each one requires, and the web app feature behind it.
 ---
 
-The MCP server exposes 55 tools. Every one is a thin proxy onto the same backend the web
+The MCP server exposes 59 tools. Every one is a thin proxy onto the same backend the web
 app uses, so the data, the tenant scoping, and the billing are identical.
 
 The **Sign in** column says whether a token is required. Read only tools are annotated as
@@ -20,6 +20,7 @@ Everything on **My Docket** and the case header.
 
 | Tool | Sign in | Does |
 | --- | --- | --- |
+| `get_welcome_brief` | Yes | One read only start-of-chat brief: every case, the 20 soonest deadlines as the docket shows them, new USPTO correspondence, reviews waiting, the credit balance, and what each tool group can do. Not billed |
 | `get_docket` | Yes | Paginated case list, the docket table |
 | `get_docket_metrics` | Yes | Counts and totals shown above the docket |
 | `add_case` | Yes | Adds an application to the docket, same as Add to My Docket |
