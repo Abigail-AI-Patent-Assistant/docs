@@ -4,8 +4,8 @@ description: Credit-based billing, usage tracking, and rate limits.
 ---
 
 The Abigail API uses a **credit-based billing system**. You purchase credits, and
-usage is deducted in real-time based on token consumption. LLM usage is never blocked --
-only document exports are credit-gated.
+usage is deducted in real-time based on token consumption. Document exports carry no
+export charge.
 
 ## How billing works
 
@@ -44,21 +44,8 @@ New accounts receive **$25 in welcome credits** to get started.
 
 ## Document export pricing
 
-Document exports (DOCX downloads) are **credit-gated** -- the API returns HTTP 402
-if your balance is insufficient.
-
-| Document Type | Price |
-| --- | --- |
-| OA Response | $49.00 |
-| IDS | $9.00 |
-| Form | $5.00 |
-| Drawing | $5.00 |
-
-<Warning>
-  Document exports are the only operations that block on insufficient credits.
-  All LLM-based operations (analyze, examiner lookup) always complete regardless
-  of balance.
-</Warning>
+Document exports (DOCX downloads) carry no export charge. AI work is metered
+separately.
 
 ## What is free?
 
@@ -96,21 +83,6 @@ When balance is `low` or below, responses also include:
 X-Purchase-Prompt: true
 X-Purchase-Message: Your credit balance is low. Purchase more credits to continue using AI features.
 ```
-
-## Handling 402 responses
-
-When a document export is blocked for insufficient credits:
-
-```json
-{
-  "error": true,
-  "error_code": "insufficient_credits",
-  "message": "Insufficient credits for OA Response export ($49.00 required).",
-  "agent_suggestion": "The user needs to purchase more credits before exporting this document. Current balance is insufficient."
-}
-```
-
-Your agent should inform the user to purchase credits and retry.
 
 ## Rate limits
 

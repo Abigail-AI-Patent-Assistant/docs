@@ -92,7 +92,7 @@ This is the source for Abigail's API documentation, and deployed automatically o
 ```
 Lookup App --> Analyze OA --> Draft ROA --> Poll Status --> Download DOCX
     |              |              |              |              |
-  (free)      (token-billed)  (token-billed)   (free)    (export fee)
+  (free)      (token-billed)  (token-billed)   (free)  (no export charge)
 ```
 
 1. **Lookup** the application to get examiner name and metadata
@@ -112,7 +112,7 @@ Abigail uses **credit-based billing**. No flat per-call fees. Token usage (input
 | Input tokens | $50 / 1M tokens |
 | Output tokens | $200 / 1M tokens |
 
-Document exports (DOCX downloads) have a separate flat fee deducted from credits. LLM calls never block on low balance -- only document exports are credit-gated (HTTP 402).
+Document exports (DOCX downloads) carry no export charge. AI work is metered separately.
 
 Every authenticated response includes `X-Credit-Balance` and `X-Balance-Status` headers so agents can monitor spend in real time.
 

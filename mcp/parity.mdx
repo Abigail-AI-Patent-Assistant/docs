@@ -84,7 +84,13 @@ produce the same document.
   </Step>
   <Step title="Generate and deliver">
     `roa_wizard_generate`, then poll `roa_wizard_status` for the download link. The
-    export fee is deducted the same way it is on the web.
+    wizard uses the browser's persisted response and canonical assembly/export
+    routes. A confirmed strategy pick records the browser-equivalent claim
+    disposition; amendment preparation remains distinct from a saved amendment.
+    Readiness is informational. Overwrite consent and artifact-integrity refusals
+    remain visible. Analysis is metered. The response export carries no export
+    charge. A failure after a charge reports the charge reference; check it
+    before retrying.
   </Step>
 </Steps>
 
@@ -162,6 +168,6 @@ user's behalf. Filing is always a human action.
     Setup and the OAuth handshake.
   </Card>
   <Card title="Tool reference" icon="wrench" href="/mcp/tools">
-    All 55 tools with their requirements.
+    All 59 tools with their requirements.
   </Card>
 </CardGroup>
